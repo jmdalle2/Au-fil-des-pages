@@ -12,6 +12,11 @@ services:
     volumes:
       - librairie_db_data:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
 
 volumes:
   librairie_db_data:
